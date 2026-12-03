@@ -1,0 +1,9 @@
+# Obligatorias
+python-docx>=1.1.0      # lectura/escritura de .docx a nivel de runs
+openpyxl>=3.1.0         # informe .xlsx (si falta, el informe se emite en .csv)
+
+# Opcionales (ver README)
+# language-tool-python>=2.8   # motor gramatical externo; requiere Java 8+
+# anthropic>=0.40.0           # revision asistida por LLM (opt-in)
+# PyYAML>=6.0                 # configuracion en .yaml en lugar de .json
+# pytest>=8.0                 # ejecucion de las pruebas

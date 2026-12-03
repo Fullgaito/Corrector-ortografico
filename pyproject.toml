@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corrector-tfg"
+version = "1.0.0"
+description = "Corrector ortografico, gramatical y de formato para trabajos de grado en espanol (.docx)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+languagetool = ["language-tool-python>=2.8"]
+llm = ["anthropic>=0.40.0"]
+yaml = ["PyYAML>=6.0"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+corrector-tfg = "corrector_tfg.cli:main"
+
+[tool.setuptools]
+packages = ["corrector_tfg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

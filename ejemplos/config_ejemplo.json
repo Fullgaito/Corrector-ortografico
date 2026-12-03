@@ -1,0 +1,44 @@
+{
+  "max_palabras_oracion": 45,
+  "umbral_dominancia_formato": 0.6,
+  "umbral_similitud_duplicados": 0.82,
+
+  "nombres_propios": [
+    "Universidad Nacional de Colombia",
+    "Garcia",
+    "Lopez",
+    "TI724"
+  ],
+  "terminos_protegidos": [
+    "gobernanza algoritmica",
+    "trazabilidad de la IAG"
+  ],
+
+  "secciones_solo_ortografia": [
+    "objetivos", "metodologia", "metodología",
+    "resultados", "discusion", "discusión", "conclusiones"
+  ],
+  "secciones_excluidas": [
+    "referencias", "bibliografia", "bibliografía", "anexos"
+  ],
+
+  "reglas_desactivadas": ["PRE-006"],
+  "reglas_solo_sugerencia": ["EST-001"],
+
+  "perfiles_formato": {
+    "cuerpo": {
+      "fuente": "Times New Roman",
+      "tamano_pt": 12,
+      "alineacion": "justify",
+      "sangria_primera_linea_cm": 1.25,
+      "interlineado": 1.5,
+      "espacio_antes_pt": 0,
+      "espacio_despues_pt": 6
+    },
+    "titulo_1": {
+      "fuente": "Times New Roman",
+      "tamano_pt": 14,
+      "alineacion": "left"
+    }
+  }
+}
