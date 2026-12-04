@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .io_utils import ruta_disponible
 from .models import APLICADO, Hallazgo, Limitacion
 
 LOG = logging.getLogger("corrector_tfg.informe")
@@ -118,7 +119,7 @@ def escribir_informe(
         ws4.append([linea])
     ws4.column_dimensions["A"].width = 90
 
-    ruta = ruta.with_suffix(".xlsx")
+    ruta = ruta_disponible(ruta.with_suffix(".xlsx"))
     wb.save(ruta)
     return ruta
 
@@ -138,6 +139,7 @@ def _formatear_hoja(ws, fill, font, anchos: Dict[str, int]) -> None:
 
 
 def _escribir_csv(ruta: Path, hallazgos, cambios_formato, limitaciones, dry_run) -> Path:
+    ruta = ruta_disponible(ruta)
     with ruta.open("w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh, delimiter=";")
         w.writerow([c.upper() for c in COLUMNAS])

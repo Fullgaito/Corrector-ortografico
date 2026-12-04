@@ -13,6 +13,7 @@ from .config import Config
 from .docx_model import (ParrafoEditable, abrir_documento, guardar_documento,
                          recorrer_documento)
 from .engines import MotorLanguageTool, MotorLLM
+from .io_utils import ruta_disponible
 from .models import APLICADO, REVISION, Hallazgo, Limitacion
 from .report import escribir_informe, resumen_texto
 from .rules import construir_reglas
@@ -86,7 +87,7 @@ class Corrector:
 
         destino = Path(carpeta_salida).resolve()
         destino.mkdir(parents=True, exist_ok=True)
-        ruta_salida = destino / f"{ruta_entrada.stem}{sufijo}.docx"
+        ruta_salida = ruta_disponible(destino / f"{ruta_entrada.stem}{sufijo}.docx")
 
         # El original NUNCA se modifica: se trabaja sobre una copia.
         shutil.copy2(ruta_entrada, ruta_salida)
@@ -158,7 +159,7 @@ class Corrector:
                                         self.limitaciones, perfiles, self.cfg.dry_run)
         texto = resumen_texto(hallazgos, cambios_formato, self.limitaciones,
                               self.cfg.dry_run)
-        ruta_resumen = destino / f"{ruta_entrada.stem}_resumen.txt"
+        ruta_resumen = ruta_disponible(destino / f"{ruta_entrada.stem}_resumen.txt")
         ruta_resumen.write_text(texto, encoding="utf-8")
 
         return Salida(ruta_docx, ruta_informe, ruta_resumen, hallazgos,
