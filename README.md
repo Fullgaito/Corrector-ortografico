@@ -35,6 +35,28 @@ python -m pip install pytest                 # pruebas
 
 ## 2. Uso
 
+### Forma sencilla: `ejecutar.py` (sin escribir comandos)
+
+Abre `ejecutar.py`, pega la ruta de tu documento en la primera variable y guarda:
+
+```python
+ARCHIVO = r"C:\Users\TuUsuario\Downloads\tesis.docx"
+CARPETA_SALIDA = r".\salida"
+SOLO_ANALIZAR = True       # False para generar el documento corregido
+```
+
+Después ejecuta siempre lo mismo:
+
+```powershell
+python ejecutar.py
+```
+
+En la misma zona de configuración del archivo puedes ajustar qué se corrige,
+los términos protegidos, el umbral de oración larga y las reglas desactivadas.
+Si la ruta está mal o el archivo no existe, el script lo dice y no hace nada.
+
+### Forma avanzada: línea de comandos
+
 ```powershell
 python -m corrector_tfg tesis.docx -o salida
 ```
@@ -226,6 +248,7 @@ corrector_tfg/
   report.py       informe .xlsx/.csv y resumen
   corrector.py    orquestación
   cli.py          línea de comandos
+ejecutar.py       ejecución con la ruta configurada dentro del archivo
 ejemplos/         generador de documento de prueba y configuración de ejemplo
 tests/            pruebas unitarias y de integración
 ```
